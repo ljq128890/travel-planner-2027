@@ -1,5 +1,7 @@
 # C 交通数据与计费
 
+按 [架构 v1.0](../docs/ARCHITECTURE.md) 和 `contracts/transport.ts` 独立设计数据适配、班次索引和整单计费，不沿用 TUYOU 的表结构、模拟班次生成器或估价规则。联调使用团队契约样例。
+
 遵循 [根目录协作约定](../AGENTS.md)。从根目录运行 `pnpm dev:transport`，用 `contracts/examples.ts` 中的本地样例验证班次和报价，无需运行 B 或 D。
 
 ## 负责范围

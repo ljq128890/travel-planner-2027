@@ -1,5 +1,7 @@
 # B 路线规划与推荐接口
 
+按 [架构 v1.0](../docs/ARCHITECTURE.md) 和 `contracts/planner.ts` 独立实现搜索、可行性校验与排序，不移植 TUYOU 的搜索、剪枝、评分逻辑或接口。按全程报价和用户约束筛选，风险只作提示。
+
 遵循 [根目录协作约定](../AGENTS.md)。从根目录运行 `pnpm dev:planner`，用 `contracts/examples.ts` 中的请求、班次与样例报价验证，不依赖 A 的页面或在线交通服务。
 
 ## 负责范围

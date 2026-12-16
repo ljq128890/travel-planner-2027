@@ -1,5 +1,7 @@
 # D 用户路线投稿
 
+按 [架构 v1.0](../docs/ARCHITECTURE.md) 和 `contracts/ugc.ts` 独立设计投稿、审核、纠错与有效路线发布。与 A 统一原创视觉规范，不沿用 TUYOU 的素材、配色、字体、组件、排版、交互流程、数据模型或后台实现。
+
 遵循 [根目录协作约定](../AGENTS.md)。从根目录运行 `pnpm dev:ugc`，用独立测试库和 `contracts/examples.ts` 中的样例验证，无需运行查询客户端或规划服务。
 
 ## 负责范围
