@@ -1,0 +1,1226 @@
+{
+  "version": "2.0",
+  "description": "四个模块的独立样例和整套软件的联调用例。均为模拟数据，同日同一时区，价格单位为元。",
+  "module_examples": {
+    "A": {
+      "usage": "用静态返回值替代推荐接口。按 id 在 segments 取分段详情。切换人数、选择早到偏好和无结果时，页面应切换到对应结果。",
+      "responses": [
+        {
+          "query": {
+            "origin": "学校",
+            "destination": "目的地",
+            "departure": "08:00",
+            "checked_bags": 0,
+            "priority": "cheapest",
+            "travelers": 1
+          },
+          "result": {
+            "routes": [
+              {
+                "legs": [
+                  "S2",
+                  "F2",
+                  "T2"
+                ],
+                "arrival": "13:30",
+                "elapsed_min": 330,
+                "wait_min": 90,
+                "min_margin_min": 0,
+                "warning": "换乘时间紧张",
+                "transfer_yuan": 90,
+                "flight_yuan": 300,
+                "baggage_yuan": 0,
+                "total_yuan": 390,
+                "per_person_yuan": 390.0
+              },
+              {
+                "legs": [
+                  "S1",
+                  "F1",
+                  "T1"
+                ],
+                "arrival": "13:00",
+                "elapsed_min": 300,
+                "wait_min": 120,
+                "min_margin_min": 0,
+                "warning": "换乘时间紧张",
+                "transfer_yuan": 60,
+                "flight_yuan": 380,
+                "baggage_yuan": 0,
+                "total_yuan": 440,
+                "per_person_yuan": 440.0
+              }
+            ],
+            "reason": null,
+            "segments": [
+              {
+                "id": "S1",
+                "mode": "机场大巴",
+                "origin": "学校",
+                "destination": "本市机场",
+                "departure": "08:00",
+                "arrival": "08:30",
+                "fare_yuan": 20,
+                "fare_unit": "person"
+              },
+              {
+                "id": "S2",
+                "mode": "机场大巴",
+                "origin": "学校",
+                "destination": "邻市机场",
+                "departure": "08:00",
+                "arrival": "09:30",
+                "fare_yuan": 50,
+                "fare_unit": "person"
+              },
+              {
+                "id": "F1",
+                "mode": "航班",
+                "origin": "本市机场",
+                "destination": "到达机场",
+                "departure": "10:00",
+                "arrival": "12:00",
+                "fare_yuan": 380,
+                "included_bags": 1,
+                "extra_bag_yuan": 100,
+                "fare_unit": "person"
+              },
+              {
+                "id": "F2",
+                "mode": "航班",
+                "origin": "邻市机场",
+                "destination": "到达机场",
+                "departure": "10:30",
+                "arrival": "12:30",
+                "fare_yuan": 300,
+                "included_bags": 0,
+                "extra_bag_yuan": 100,
+                "fare_unit": "person"
+              },
+              {
+                "id": "T1",
+                "mode": "机场大巴",
+                "origin": "到达机场",
+                "destination": "目的地",
+                "departure": "12:30",
+                "arrival": "13:00",
+                "fare_yuan": 40,
+                "fare_unit": "person"
+              },
+              {
+                "id": "T2",
+                "mode": "机场大巴",
+                "origin": "到达机场",
+                "destination": "目的地",
+                "departure": "13:00",
+                "arrival": "13:30",
+                "fare_yuan": 40,
+                "post_id": "P1",
+                "fare_unit": "person"
+              }
+            ]
+          }
+        },
+        {
+          "query": {
+            "origin": "学校",
+            "destination": "目的地",
+            "departure": "08:00",
+            "checked_bags": 0,
+            "priority": "cheapest",
+            "travelers": 3
+          },
+          "result": {
+            "routes": [
+              {
+                "legs": [
+                  "S2",
+                  "F2",
+                  "K1"
+                ],
+                "arrival": "13:30",
+                "elapsed_min": 330,
+                "wait_min": 90,
+                "min_margin_min": 0,
+                "warning": "换乘时间紧张",
+                "transfer_yuan": 240,
+                "flight_yuan": 900,
+                "baggage_yuan": 0,
+                "total_yuan": 1140,
+                "per_person_yuan": 380.0
+              },
+              {
+                "legs": [
+                  "S2",
+                  "F2",
+                  "T2"
+                ],
+                "arrival": "13:30",
+                "elapsed_min": 330,
+                "wait_min": 90,
+                "min_margin_min": 0,
+                "warning": "换乘时间紧张",
+                "transfer_yuan": 270,
+                "flight_yuan": 900,
+                "baggage_yuan": 0,
+                "total_yuan": 1170,
+                "per_person_yuan": 390.0
+              }
+            ],
+            "reason": null,
+            "segments": [
+              {
+                "id": "S2",
+                "mode": "机场大巴",
+                "origin": "学校",
+                "destination": "邻市机场",
+                "departure": "08:00",
+                "arrival": "09:30",
+                "fare_yuan": 50,
+                "fare_unit": "person"
+              },
+              {
+                "id": "F2",
+                "mode": "航班",
+                "origin": "邻市机场",
+                "destination": "到达机场",
+                "departure": "10:30",
+                "arrival": "12:30",
+                "fare_yuan": 300,
+                "included_bags": 0,
+                "extra_bag_yuan": 100,
+                "fare_unit": "person"
+              },
+              {
+                "id": "T2",
+                "mode": "机场大巴",
+                "origin": "到达机场",
+                "destination": "目的地",
+                "departure": "13:00",
+                "arrival": "13:30",
+                "fare_yuan": 40,
+                "post_id": "P1",
+                "fare_unit": "person"
+              },
+              {
+                "id": "K1",
+                "mode": "出租车",
+                "origin": "到达机场",
+                "destination": "目的地",
+                "departure": "13:00",
+                "arrival": "13:30",
+                "fare_yuan": 90,
+                "fare_unit": "vehicle",
+                "capacity": 4
+              }
+            ]
+          }
+        },
+        {
+          "query": {
+            "origin": "学校",
+            "destination": "目的地",
+            "departure": "08:00",
+            "checked_bags": 0,
+            "priority": "earliest",
+            "travelers": 1
+          },
+          "result": {
+            "routes": [
+              {
+                "legs": [
+                  "S1",
+                  "F1",
+                  "T1"
+                ],
+                "arrival": "13:00",
+                "elapsed_min": 300,
+                "wait_min": 120,
+                "min_margin_min": 0,
+                "warning": "换乘时间紧张",
+                "transfer_yuan": 40,
+                "flight_yuan": 380,
+                "baggage_yuan": 0,
+                "total_yuan": 420,
+                "per_person_yuan": 420.0
+              },
+              {
+                "legs": [
+                  "S2",
+                  "F2",
+                  "T2"
+                ],
+                "arrival": "13:30",
+                "elapsed_min": 330,
+                "wait_min": 90,
+                "min_margin_min": 0,
+                "warning": "换乘时间紧张",
+                "transfer_yuan": 70,
+                "flight_yuan": 300,
+                "baggage_yuan": 0,
+                "total_yuan": 370,
+                "per_person_yuan": 370.0
+              }
+            ],
+            "reason": null,
+            "segments": [
+              {
+                "id": "S1",
+                "mode": "机场大巴",
+                "origin": "学校",
+                "destination": "本市机场",
+                "departure": "08:00",
+                "arrival": "08:30",
+                "fare_yuan": 20,
+                "fare_unit": "person"
+              },
+              {
+                "id": "S2",
+                "mode": "机场大巴",
+                "origin": "学校",
+                "destination": "邻市机场",
+                "departure": "08:00",
+                "arrival": "09:30",
+                "fare_yuan": 50,
+                "fare_unit": "person"
+              },
+              {
+                "id": "F1",
+                "mode": "航班",
+                "origin": "本市机场",
+                "destination": "到达机场",
+                "departure": "10:00",
+                "arrival": "12:00",
+                "fare_yuan": 380,
+                "included_bags": 1,
+                "extra_bag_yuan": 100,
+                "fare_unit": "person"
+              },
+              {
+                "id": "F2",
+                "mode": "航班",
+                "origin": "邻市机场",
+                "destination": "到达机场",
+                "departure": "10:30",
+                "arrival": "12:30",
+                "fare_yuan": 300,
+                "included_bags": 0,
+                "extra_bag_yuan": 100,
+                "fare_unit": "person"
+              },
+              {
+                "id": "T1",
+                "mode": "机场大巴",
+                "origin": "到达机场",
+                "destination": "目的地",
+                "departure": "12:30",
+                "arrival": "13:00",
+                "fare_yuan": 20,
+                "fare_unit": "person"
+              },
+              {
+                "id": "T2",
+                "mode": "机场大巴",
+                "origin": "到达机场",
+                "destination": "目的地",
+                "departure": "13:00",
+                "arrival": "13:30",
+                "fare_yuan": 20,
+                "post_id": "P1",
+                "fare_unit": "person"
+              }
+            ]
+          }
+        },
+        {
+          "query": {
+            "origin": "学校",
+            "destination": "目的地",
+            "departure": "08:01",
+            "checked_bags": 0,
+            "priority": "earliest",
+            "travelers": 1
+          },
+          "result": {
+            "routes": [],
+            "reason": "没有可用的出发班次",
+            "segments": []
+          }
+        }
+      ]
+    },
+    "B": {
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "cheapest",
+        "travelers": 3
+      },
+      "legs": [
+        {
+          "id": "S1",
+          "mode": "机场大巴",
+          "origin": "学校",
+          "destination": "本市机场",
+          "departure": "08:00",
+          "arrival": "08:30",
+          "fare_yuan": 20,
+          "fare_unit": "person"
+        },
+        {
+          "id": "S2",
+          "mode": "机场大巴",
+          "origin": "学校",
+          "destination": "邻市机场",
+          "departure": "08:00",
+          "arrival": "09:30",
+          "fare_yuan": 50,
+          "fare_unit": "person"
+        },
+        {
+          "id": "F1",
+          "mode": "航班",
+          "origin": "本市机场",
+          "destination": "到达机场",
+          "departure": "10:00",
+          "arrival": "12:00",
+          "fare_yuan": 380,
+          "included_bags": 1,
+          "extra_bag_yuan": 100,
+          "fare_unit": "person"
+        },
+        {
+          "id": "F2",
+          "mode": "航班",
+          "origin": "邻市机场",
+          "destination": "到达机场",
+          "departure": "10:30",
+          "arrival": "12:30",
+          "fare_yuan": 300,
+          "included_bags": 0,
+          "extra_bag_yuan": 100,
+          "fare_unit": "person"
+        },
+        {
+          "id": "T1",
+          "mode": "机场大巴",
+          "origin": "到达机场",
+          "destination": "目的地",
+          "departure": "12:30",
+          "arrival": "13:00",
+          "fare_yuan": 40,
+          "fare_unit": "person"
+        },
+        {
+          "id": "T2",
+          "mode": "机场大巴",
+          "origin": "到达机场",
+          "destination": "目的地",
+          "departure": "13:00",
+          "arrival": "13:30",
+          "fare_yuan": 40,
+          "post_id": "P1",
+          "fare_unit": "person"
+        },
+        {
+          "id": "K1",
+          "mode": "出租车",
+          "origin": "到达机场",
+          "destination": "目的地",
+          "departure": "13:00",
+          "arrival": "13:30",
+          "fare_yuan": 90,
+          "fare_unit": "vehicle",
+          "capacity": 4
+        }
+      ],
+      "mock_quotes": {
+        "S2/F2/K1": {
+          "transfer_yuan": 240,
+          "flight_yuan": 900,
+          "baggage_yuan": 0,
+          "total_yuan": 1140,
+          "per_person_yuan": 380.0
+        },
+        "S2/F2/T2": {
+          "transfer_yuan": 270,
+          "flight_yuan": 900,
+          "baggage_yuan": 0,
+          "total_yuan": 1170,
+          "per_person_yuan": 390.0
+        },
+        "S1/F1/K1": {
+          "transfer_yuan": 150,
+          "flight_yuan": 1140,
+          "baggage_yuan": 0,
+          "total_yuan": 1290,
+          "per_person_yuan": 430.0
+        },
+        "S1/F1/T1": {
+          "transfer_yuan": 180,
+          "flight_yuan": 1140,
+          "baggage_yuan": 0,
+          "total_yuan": 1320,
+          "per_person_yuan": 440.0
+        },
+        "S1/F1/T2": {
+          "transfer_yuan": 180,
+          "flight_yuan": 1140,
+          "baggage_yuan": 0,
+          "total_yuan": 1320,
+          "per_person_yuan": 440.0
+        }
+      },
+      "min_before_flight_min": 60,
+      "min_after_flight_min": 30,
+      "expected_first": {
+        "legs": [
+          "S2",
+          "F2",
+          "K1"
+        ],
+        "arrival": "13:30",
+        "elapsed_min": 330,
+        "wait_min": 90,
+        "transfer_yuan": 240,
+        "flight_yuan": 900,
+        "baggage_yuan": 0,
+        "total_yuan": 1140,
+        "per_person_yuan": 380,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      },
+      "usage": "按斜线连接各段 id 读取 mock_quotes。查询时只输入已核实班次。按总预算 1139 元和 1140 元分别验证无解与可行两种边界。"
+    },
+    "C": {
+      "usage": "输入明确的行程和人数即可核算，不调用推荐服务。",
+      "price_checks": [
+        {
+          "travelers": 1,
+          "checked_bags": 0,
+          "legs": [
+            {
+              "id": "S2",
+              "mode": "机场大巴",
+              "origin": "学校",
+              "destination": "邻市机场",
+              "departure": "08:00",
+              "arrival": "09:30",
+              "fare_yuan": 50,
+              "fare_unit": "person"
+            },
+            {
+              "id": "F2",
+              "mode": "航班",
+              "origin": "邻市机场",
+              "destination": "到达机场",
+              "departure": "10:30",
+              "arrival": "12:30",
+              "fare_yuan": 300,
+              "included_bags": 0,
+              "extra_bag_yuan": 100,
+              "fare_unit": "person"
+            },
+            {
+              "id": "T2",
+              "mode": "机场大巴",
+              "origin": "到达机场",
+              "destination": "目的地",
+              "departure": "13:00",
+              "arrival": "13:30",
+              "fare_yuan": 40,
+              "post_id": "P1",
+              "fare_unit": "person"
+            }
+          ],
+          "expected_quote": {
+            "transfer_yuan": 90,
+            "flight_yuan": 300,
+            "baggage_yuan": 0,
+            "total_yuan": 390,
+            "per_person_yuan": 390.0
+          }
+        },
+        {
+          "travelers": 3,
+          "checked_bags": 0,
+          "legs": [
+            {
+              "id": "S2",
+              "mode": "机场大巴",
+              "origin": "学校",
+              "destination": "邻市机场",
+              "departure": "08:00",
+              "arrival": "09:30",
+              "fare_yuan": 50,
+              "fare_unit": "person"
+            },
+            {
+              "id": "F2",
+              "mode": "航班",
+              "origin": "邻市机场",
+              "destination": "到达机场",
+              "departure": "10:30",
+              "arrival": "12:30",
+              "fare_yuan": 300,
+              "included_bags": 0,
+              "extra_bag_yuan": 100,
+              "fare_unit": "person"
+            },
+            {
+              "id": "K1",
+              "mode": "出租车",
+              "origin": "到达机场",
+              "destination": "目的地",
+              "departure": "13:00",
+              "arrival": "13:30",
+              "fare_yuan": 90,
+              "fare_unit": "vehicle",
+              "capacity": 4
+            }
+          ],
+          "expected_quote": {
+            "transfer_yuan": 240,
+            "flight_yuan": 900,
+            "baggage_yuan": 0,
+            "total_yuan": 1140,
+            "per_person_yuan": 380.0
+          }
+        },
+        {
+          "travelers": 5,
+          "checked_bags": 0,
+          "legs": [
+            {
+              "id": "S2",
+              "mode": "机场大巴",
+              "origin": "学校",
+              "destination": "邻市机场",
+              "departure": "08:00",
+              "arrival": "09:30",
+              "fare_yuan": 50,
+              "fare_unit": "person"
+            },
+            {
+              "id": "F2",
+              "mode": "航班",
+              "origin": "邻市机场",
+              "destination": "到达机场",
+              "departure": "10:30",
+              "arrival": "12:30",
+              "fare_yuan": 300,
+              "included_bags": 0,
+              "extra_bag_yuan": 100,
+              "fare_unit": "person"
+            },
+            {
+              "id": "K1",
+              "mode": "出租车",
+              "origin": "到达机场",
+              "destination": "目的地",
+              "departure": "13:00",
+              "arrival": "13:30",
+              "fare_yuan": 90,
+              "fare_unit": "vehicle",
+              "capacity": 4
+            }
+          ],
+          "expected_quote": {
+            "transfer_yuan": 430,
+            "flight_yuan": 1500,
+            "baggage_yuan": 0,
+            "total_yuan": 1930,
+            "per_person_yuan": 386.0
+          }
+        }
+      ]
+    },
+    "D": {
+      "post": {
+        "id": "T2",
+        "mode": "机场大巴",
+        "origin": "到达机场",
+        "destination": "目的地",
+        "departure": "13:00",
+        "arrival": "13:30",
+        "fare_yuan": 20,
+        "post_id": "P1",
+        "fare_unit": "person"
+      },
+      "transitions": [
+        {
+          "state": "pending",
+          "expected_published_ids": []
+        },
+        {
+          "state": "approved",
+          "expected_published_ids": [
+            "T2"
+          ]
+        },
+        {
+          "state": "approved",
+          "correction": {
+            "fare_yuan": 25
+          },
+          "expected_published_ids": [
+            "T2"
+          ],
+          "expected_fare_yuan": 25
+        },
+        {
+          "state": "removed",
+          "expected_published_ids": []
+        }
+      ],
+      "separate_check": {
+        "state": "expired",
+        "expected_published_ids": []
+      }
+    }
+  },
+  "rules": {
+    "min_before_flight_min": 60,
+    "min_after_flight_min": 30,
+    "active_post_status": "approved",
+    "notes": [
+      "travelers 为同行总人数。person 按人乘以人数，vehicle 按车乘以所需车辆数，车辆数按人数除以每辆载客量向上取整。checked_bags 为本组托运总件数，样例中涉及托运的旅客只有一人。金额为 null 表示未知，不能按零元计入最低价。",
+      "发车时间等于最早出发时间时可乘。换乘间隔减去最短换乘时间为余量，余量小于零的组合不可行。样例中余量为零时只提示时间紧张，保留可行组合。全程用时包含等待。",
+      "cheapest 按总费用优先，同价选早到。earliest 按到达时间优先，同时到达选便宜的方案。只有已审核且仍有效的投稿进入查询。",
+      "各用例互相独立。对 legs 按 id 覆盖 leg_overrides 后，追加本条 extra_legs。expected_first 仅供核对，为 null 表示无可行路线。模块可各自直接使用 module_examples 中的独立样例。"
+    ]
+  },
+  "legs": [
+    {
+      "id": "S1",
+      "mode": "机场大巴",
+      "origin": "学校",
+      "destination": "本市机场",
+      "departure": "08:00",
+      "arrival": "08:30",
+      "fare_yuan": 20,
+      "fare_unit": "person"
+    },
+    {
+      "id": "S2",
+      "mode": "机场大巴",
+      "origin": "学校",
+      "destination": "邻市机场",
+      "departure": "08:00",
+      "arrival": "09:30",
+      "fare_yuan": 50,
+      "fare_unit": "person"
+    },
+    {
+      "id": "F1",
+      "mode": "航班",
+      "origin": "本市机场",
+      "destination": "到达机场",
+      "departure": "10:00",
+      "arrival": "12:00",
+      "fare_yuan": 380,
+      "included_bags": 1,
+      "extra_bag_yuan": 100,
+      "fare_unit": "person"
+    },
+    {
+      "id": "F2",
+      "mode": "航班",
+      "origin": "邻市机场",
+      "destination": "到达机场",
+      "departure": "10:30",
+      "arrival": "12:30",
+      "fare_yuan": 300,
+      "included_bags": 0,
+      "extra_bag_yuan": 100,
+      "fare_unit": "person"
+    },
+    {
+      "id": "T1",
+      "mode": "机场大巴",
+      "origin": "到达机场",
+      "destination": "目的地",
+      "departure": "12:30",
+      "arrival": "13:00",
+      "fare_yuan": 20,
+      "fare_unit": "person"
+    },
+    {
+      "id": "T2",
+      "mode": "机场大巴",
+      "origin": "到达机场",
+      "destination": "目的地",
+      "departure": "13:00",
+      "arrival": "13:30",
+      "fare_yuan": 20,
+      "post_id": "P1",
+      "fare_unit": "person"
+    }
+  ],
+  "cases": [
+    {
+      "name": "无托运，优先省钱",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "cheapest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "approved"
+      },
+      "expected_first": {
+        "legs": [
+          "S2",
+          "F2",
+          "T2"
+        ],
+        "arrival": "13:30",
+        "elapsed_min": 330,
+        "wait_min": 90,
+        "transfer_yuan": 70,
+        "flight_yuan": 300,
+        "baggage_yuan": 0,
+        "total_yuan": 370,
+        "per_person_yuan": 370,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      }
+    },
+    {
+      "name": "无托运，优先早到",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "earliest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "approved"
+      },
+      "expected_first": {
+        "legs": [
+          "S1",
+          "F1",
+          "T1"
+        ],
+        "arrival": "13:00",
+        "elapsed_min": 300,
+        "wait_min": 120,
+        "transfer_yuan": 40,
+        "flight_yuan": 380,
+        "baggage_yuan": 0,
+        "total_yuan": 420,
+        "per_person_yuan": 420,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      }
+    },
+    {
+      "name": "托运一件，优先省钱",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 1,
+        "priority": "cheapest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "approved"
+      },
+      "expected_other_best": {
+        "legs": [
+          "S2",
+          "F2",
+          "T2"
+        ],
+        "arrival": "13:30",
+        "elapsed_min": 330,
+        "wait_min": 90,
+        "transfer_yuan": 70,
+        "flight_yuan": 300,
+        "baggage_yuan": 100,
+        "total_yuan": 470,
+        "per_person_yuan": 470,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      },
+      "expected_first": {
+        "legs": [
+          "S1",
+          "F1",
+          "T1"
+        ],
+        "arrival": "13:00",
+        "elapsed_min": 300,
+        "wait_min": 120,
+        "transfer_yuan": 40,
+        "flight_yuan": 380,
+        "baggage_yuan": 0,
+        "total_yuan": 420,
+        "per_person_yuan": 420,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      }
+    },
+    {
+      "name": "投稿待审核，邻市航班赶不上原有大巴",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "cheapest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "pending"
+      },
+      "excluded_flights": [
+        "F2"
+      ],
+      "expected_first": {
+        "legs": [
+          "S1",
+          "F1",
+          "T1"
+        ],
+        "arrival": "13:00",
+        "elapsed_min": 300,
+        "wait_min": 120,
+        "transfer_yuan": 40,
+        "flight_yuan": 380,
+        "baggage_yuan": 0,
+        "total_yuan": 420,
+        "per_person_yuan": 420,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      }
+    },
+    {
+      "name": "投稿已失效，邻市航班没有可用接驳",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "cheapest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "expired"
+      },
+      "excluded_flights": [
+        "F2"
+      ],
+      "expected_first": {
+        "legs": [
+          "S1",
+          "F1",
+          "T1"
+        ],
+        "arrival": "13:00",
+        "elapsed_min": 300,
+        "wait_min": 120,
+        "transfer_yuan": 40,
+        "flight_yuan": 380,
+        "baggage_yuan": 0,
+        "total_yuan": 420,
+        "per_person_yuan": 420,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      }
+    },
+    {
+      "name": "投稿已下架，邻市航班没有可用接驳",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "cheapest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "removed"
+      },
+      "excluded_flights": [
+        "F2"
+      ],
+      "expected_first": {
+        "legs": [
+          "S1",
+          "F1",
+          "T1"
+        ],
+        "arrival": "13:00",
+        "elapsed_min": 300,
+        "wait_min": 120,
+        "transfer_yuan": 40,
+        "flight_yuan": 380,
+        "baggage_yuan": 0,
+        "total_yuan": 420,
+        "per_person_yuan": 420,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      }
+    },
+    {
+      "name": "邻市托运费未知，不能按零元比较",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 1,
+        "priority": "cheapest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "approved"
+      },
+      "leg_overrides": {
+        "F2": {
+          "extra_bag_yuan": null
+        }
+      },
+      "expected_unknown_total_for": [
+        "F2"
+      ],
+      "expected_first": {
+        "legs": [
+          "S1",
+          "F1",
+          "T1"
+        ],
+        "arrival": "13:00",
+        "elapsed_min": 300,
+        "wait_min": 120,
+        "transfer_yuan": 40,
+        "flight_yuan": 380,
+        "baggage_yuan": 0,
+        "total_yuan": 420,
+        "per_person_yuan": 420,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      }
+    },
+    {
+      "name": "出发时间晚于所有去机场的班次",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:01",
+        "checked_bags": 0,
+        "priority": "earliest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "approved"
+      },
+      "expected_reason": "没有可用的出发班次",
+      "expected_first": null
+    },
+    {
+      "name": "1人同行，大巴每人40元，出租车每辆90元、可载4人",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "cheapest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "approved"
+      },
+      "expected_first": {
+        "legs": [
+          "S2",
+          "F2",
+          "T2"
+        ],
+        "arrival": "13:30",
+        "elapsed_min": 330,
+        "wait_min": 90,
+        "transfer_yuan": 90,
+        "flight_yuan": 300,
+        "baggage_yuan": 0,
+        "total_yuan": 390,
+        "per_person_yuan": 390,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      },
+      "leg_overrides": {
+        "T1": {
+          "fare_yuan": 40
+        },
+        "T2": {
+          "fare_yuan": 40
+        }
+      },
+      "extra_legs": [
+        {
+          "id": "K1",
+          "mode": "出租车",
+          "origin": "到达机场",
+          "destination": "目的地",
+          "departure": "13:00",
+          "arrival": "13:30",
+          "fare_yuan": 90,
+          "fare_unit": "vehicle",
+          "capacity": 4
+        }
+      ]
+    },
+    {
+      "name": "3人同行，大巴每人40元，出租车每辆90元、可载4人",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "cheapest",
+        "travelers": 3
+      },
+      "post_status": {
+        "P1": "approved"
+      },
+      "expected_first": {
+        "legs": [
+          "S2",
+          "F2",
+          "K1"
+        ],
+        "arrival": "13:30",
+        "elapsed_min": 330,
+        "wait_min": 90,
+        "transfer_yuan": 240,
+        "flight_yuan": 900,
+        "baggage_yuan": 0,
+        "total_yuan": 1140,
+        "per_person_yuan": 380,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      },
+      "leg_overrides": {
+        "T1": {
+          "fare_yuan": 40
+        },
+        "T2": {
+          "fare_yuan": 40
+        }
+      },
+      "extra_legs": [
+        {
+          "id": "K1",
+          "mode": "出租车",
+          "origin": "到达机场",
+          "destination": "目的地",
+          "departure": "13:00",
+          "arrival": "13:30",
+          "fare_yuan": 90,
+          "fare_unit": "vehicle",
+          "capacity": 4
+        }
+      ]
+    },
+    {
+      "name": "5人同行，大巴每人40元，出租车每辆90元、可载4人",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "cheapest",
+        "travelers": 5
+      },
+      "post_status": {
+        "P1": "approved"
+      },
+      "expected_first": {
+        "legs": [
+          "S2",
+          "F2",
+          "K1"
+        ],
+        "arrival": "13:30",
+        "elapsed_min": 330,
+        "wait_min": 90,
+        "transfer_yuan": 430,
+        "flight_yuan": 1500,
+        "baggage_yuan": 0,
+        "total_yuan": 1930,
+        "per_person_yuan": 386,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      },
+      "leg_overrides": {
+        "T1": {
+          "fare_yuan": 40
+        },
+        "T2": {
+          "fare_yuan": 40
+        }
+      },
+      "extra_legs": [
+        {
+          "id": "K1",
+          "mode": "出租车",
+          "origin": "到达机场",
+          "destination": "目的地",
+          "departure": "13:00",
+          "arrival": "13:30",
+          "fare_yuan": 90,
+          "fare_unit": "vehicle",
+          "capacity": 4
+        }
+      ]
+    },
+    {
+      "name": "邻市航班落地后仅剩29分钟，无法接上末班车",
+      "query": {
+        "origin": "学校",
+        "destination": "目的地",
+        "departure": "08:00",
+        "checked_bags": 0,
+        "priority": "cheapest",
+        "travelers": 1
+      },
+      "post_status": {
+        "P1": "approved"
+      },
+      "expected_first": {
+        "legs": [
+          "S1",
+          "F1",
+          "T1"
+        ],
+        "arrival": "13:00",
+        "elapsed_min": 300,
+        "wait_min": 120,
+        "transfer_yuan": 40,
+        "flight_yuan": 380,
+        "baggage_yuan": 0,
+        "total_yuan": 420,
+        "per_person_yuan": 420,
+        "min_margin_min": 0,
+        "warning": "换乘时间紧张"
+      },
+      "leg_overrides": {
+        "F2": {
+          "arrival": "12:31"
+        }
+      },
+      "excluded_flights": [
+        "F2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@trip/workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev:client": "pnpm --filter @trip/client dev",
+    "dev:planner": "pnpm --filter @trip/planner dev",
+    "dev:transport": "pnpm --filter @trip/transport dev",
+    "dev:ugc": "pnpm --filter @trip/ugc dev",
+    "dev:all": "pnpm --filter @trip/integration dev",
+    "check": "tsc --noEmit && tsx --test integration/check.test.ts",
+    "openapi": "tsx integration/openapi.ts",
+    "build": "pnpm --filter @trip/client build && pnpm --filter @trip/ugc build"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "~5.9.3",
+    "tsx": "^4.20.6"
+  }
+}

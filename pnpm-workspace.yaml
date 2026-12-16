@@ -1,0 +1,9 @@
+packages:
+  - contracts
+  - client
+  - planner
+  - transport
+  - ugc
+  - integration
+allowBuilds:
+  esbuild: false

@@ -1,0 +1,13 @@
+{
+  "name": "@trip/transport",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/dev.ts"
+  },
+  "exports": "./src/provider.ts",
+  "dependencies": {
+    "@trip/contracts": "workspace:*"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "内部投稿快照",
+    "version": "1.0.0"
+  },
+  "components": {
+    "schemas": {}
+  },
+  "paths": {
+    "/internal/v1/ugc/routes": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "version",
+                    "generatedAt",
+                    "routes"
+                  ],
+                  "properties": {
+                    "version": {
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "type": "integer"
+                    },
+                    "generatedAt": {
+                      "format": "date-time",
+                      "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                      "type": "string"
+                    },
+                    "routes": {
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "mode",
+                          "originId",
+                          "destinationId",
+                          "departureTime",
+                          "durationMin",
+                          "fareFen",
+                          "fareUnit",
+                          "serviceDays",
+                          "validUntil"
+                        ],
+                        "properties": {
+                          "id": {
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "mode": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "bus"
+                                ]
+                              },
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "rail"
+                                ]
+                              },
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "flight"
+                                ]
+                              },
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "taxi"
+                                ]
+                              },
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "metro"
+                                ]
+                              },
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "walk"
+                                ]
+                              }
+                            ]
+                          },
+                          "originId": {
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "destinationId": {
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "departureTime": {
+                            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                            "type": "string"
+                          },
+                          "durationMin": {
+                            "minimum": 1,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                          },
+                          "fareFen": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "fareUnit": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "person"
+                                ]
+                              },
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "vehicle"
+                                ]
+                              }
+                            ]
+                          },
+                          "serviceDays": {
+                            "minItems": 1,
+                            "maxItems": 7,
+                            "uniqueItems": true,
+                            "type": "array",
+                            "items": {
+                              "minimum": 1,
+                              "maximum": 7,
+                              "type": "integer"
+                            }
+                          },
+                          "validUntil": {
+                            "format": "date-time",
+                            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

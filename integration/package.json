@@ -1,0 +1,16 @@
+{
+  "name": "@trip/integration",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx main.ts"
+  },
+  "dependencies": {
+    "@trip/contracts": "workspace:*",
+    "@trip/planner": "workspace:*",
+    "@trip/transport": "workspace:*",
+    "@trip/ugc": "workspace:*",
+    "vite": "^7.3.0"
+  }
+}

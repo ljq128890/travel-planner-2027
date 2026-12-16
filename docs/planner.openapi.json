@@ -1,0 +1,1101 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "跨城路线推荐",
+    "version": "1.0.0"
+  },
+  "components": {
+    "schemas": {}
+  },
+  "paths": {
+    "/api/v1/plans": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "origin",
+                  "destination",
+                  "departure",
+                  "travelers",
+                  "bagsByTraveler",
+                  "constraints",
+                  "preferences"
+                ],
+                "properties": {
+                  "origin": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "placeId"
+                    ],
+                    "properties": {
+                      "name": {
+                        "pattern": "\\S",
+                        "type": "string"
+                      },
+                      "placeId": {
+                        "pattern": "\\S",
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "destination": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "placeId"
+                    ],
+                    "properties": {
+                      "name": {
+                        "pattern": "\\S",
+                        "type": "string"
+                      },
+                      "placeId": {
+                        "pattern": "\\S",
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "departure": {
+                    "format": "date-time",
+                    "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                    "type": "string"
+                  },
+                  "travelers": {
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "bagsByTraveler": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "type": "integer"
+                    }
+                  },
+                  "constraints": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "maxTotalCostFen",
+                      "maxTransfers",
+                      "latestArrival"
+                    ],
+                    "properties": {
+                      "maxTotalCostFen": {
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer",
+                        "nullable": true
+                      },
+                      "maxTransfers": {
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "type": "integer",
+                        "nullable": true
+                      },
+                      "latestArrival": {
+                        "format": "date-time",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                        "type": "string",
+                        "nullable": true
+                      }
+                    }
+                  },
+                  "preferences": {
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "cost",
+                      "duration",
+                      "transfers"
+                    ],
+                    "properties": {
+                      "cost": {
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "duration": {
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "transfers": {
+                        "minimum": 0,
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "routes"
+                  ],
+                  "properties": {
+                    "status": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "ok"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "no_route"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "partial"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "invalid_input"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "unavailable"
+                          ]
+                        }
+                      ]
+                    },
+                    "routes": {
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "routeId",
+                          "departure",
+                          "arrival",
+                          "durationMin",
+                          "totalCostFen",
+                          "perPersonCostFen",
+                          "transfers",
+                          "segments",
+                          "warnings"
+                        ],
+                        "properties": {
+                          "routeId": {
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "departure": {
+                            "format": "date-time",
+                            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                            "type": "string"
+                          },
+                          "arrival": {
+                            "format": "date-time",
+                            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                            "type": "string"
+                          },
+                          "durationMin": {
+                            "minimum": 1,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                          },
+                          "totalCostFen": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "perPersonCostFen": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "quote": {
+                            "additionalProperties": false,
+                            "type": "object",
+                            "required": [
+                              "totalCostFen",
+                              "perPersonCostFen",
+                              "ticketCostFen",
+                              "baggageCostFen",
+                              "connectionCostFen",
+                              "complete"
+                            ],
+                            "properties": {
+                              "totalCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "perPersonCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "ticketCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "baggageCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "connectionCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "complete": {
+                                "type": "boolean"
+                              }
+                            }
+                          },
+                          "transfers": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                          },
+                          "segments": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "additionalProperties": false,
+                              "type": "object",
+                              "required": [
+                                "mode",
+                                "from",
+                                "to",
+                                "originId",
+                                "destinationId",
+                                "departure",
+                                "arrival",
+                                "costFen",
+                                "source"
+                              ],
+                              "properties": {
+                                "mode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "bus"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "rail"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "flight"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "taxi"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "metro"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "walk"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "from": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "to": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "originId": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "destinationId": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "departure": {
+                                  "format": "date-time",
+                                  "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                                  "type": "string"
+                                },
+                                "arrival": {
+                                  "format": "date-time",
+                                  "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                                  "type": "string"
+                                },
+                                "costFen": {
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991,
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "warnings": {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "type": "object",
+                                  "required": [
+                                    "type",
+                                    "marginMin",
+                                    "message"
+                                  ],
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "tight_transfer"
+                                      ]
+                                    },
+                                    "marginMin": {
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991,
+                                      "type": "integer"
+                                    },
+                                    "message": {
+                                      "pattern": "\\S",
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                {
+                                  "additionalProperties": false,
+                                  "type": "object",
+                                  "required": [
+                                    "type",
+                                    "message"
+                                  ],
+                                  "properties": {
+                                    "type": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "last_service"
+                                          ]
+                                        },
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "taxi_availability"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "message": {
+                                      "pattern": "\\S",
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "reason": {
+                      "pattern": "\\S",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "routes"
+                  ],
+                  "properties": {
+                    "status": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "ok"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "no_route"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "partial"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "invalid_input"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "unavailable"
+                          ]
+                        }
+                      ]
+                    },
+                    "routes": {
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "routeId",
+                          "departure",
+                          "arrival",
+                          "durationMin",
+                          "totalCostFen",
+                          "perPersonCostFen",
+                          "transfers",
+                          "segments",
+                          "warnings"
+                        ],
+                        "properties": {
+                          "routeId": {
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "departure": {
+                            "format": "date-time",
+                            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                            "type": "string"
+                          },
+                          "arrival": {
+                            "format": "date-time",
+                            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                            "type": "string"
+                          },
+                          "durationMin": {
+                            "minimum": 1,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                          },
+                          "totalCostFen": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "perPersonCostFen": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "quote": {
+                            "additionalProperties": false,
+                            "type": "object",
+                            "required": [
+                              "totalCostFen",
+                              "perPersonCostFen",
+                              "ticketCostFen",
+                              "baggageCostFen",
+                              "connectionCostFen",
+                              "complete"
+                            ],
+                            "properties": {
+                              "totalCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "perPersonCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "ticketCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "baggageCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "connectionCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "complete": {
+                                "type": "boolean"
+                              }
+                            }
+                          },
+                          "transfers": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                          },
+                          "segments": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "additionalProperties": false,
+                              "type": "object",
+                              "required": [
+                                "mode",
+                                "from",
+                                "to",
+                                "originId",
+                                "destinationId",
+                                "departure",
+                                "arrival",
+                                "costFen",
+                                "source"
+                              ],
+                              "properties": {
+                                "mode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "bus"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "rail"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "flight"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "taxi"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "metro"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "walk"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "from": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "to": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "originId": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "destinationId": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "departure": {
+                                  "format": "date-time",
+                                  "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                                  "type": "string"
+                                },
+                                "arrival": {
+                                  "format": "date-time",
+                                  "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                                  "type": "string"
+                                },
+                                "costFen": {
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991,
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "warnings": {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "type": "object",
+                                  "required": [
+                                    "type",
+                                    "marginMin",
+                                    "message"
+                                  ],
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "tight_transfer"
+                                      ]
+                                    },
+                                    "marginMin": {
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991,
+                                      "type": "integer"
+                                    },
+                                    "message": {
+                                      "pattern": "\\S",
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                {
+                                  "additionalProperties": false,
+                                  "type": "object",
+                                  "required": [
+                                    "type",
+                                    "message"
+                                  ],
+                                  "properties": {
+                                    "type": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "last_service"
+                                          ]
+                                        },
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "taxi_availability"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "message": {
+                                      "pattern": "\\S",
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "reason": {
+                      "pattern": "\\S",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "routes"
+                  ],
+                  "properties": {
+                    "status": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "ok"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "no_route"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "partial"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "invalid_input"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "unavailable"
+                          ]
+                        }
+                      ]
+                    },
+                    "routes": {
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "routeId",
+                          "departure",
+                          "arrival",
+                          "durationMin",
+                          "totalCostFen",
+                          "perPersonCostFen",
+                          "transfers",
+                          "segments",
+                          "warnings"
+                        ],
+                        "properties": {
+                          "routeId": {
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "departure": {
+                            "format": "date-time",
+                            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                            "type": "string"
+                          },
+                          "arrival": {
+                            "format": "date-time",
+                            "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                            "type": "string"
+                          },
+                          "durationMin": {
+                            "minimum": 1,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                          },
+                          "totalCostFen": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "perPersonCostFen": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "quote": {
+                            "additionalProperties": false,
+                            "type": "object",
+                            "required": [
+                              "totalCostFen",
+                              "perPersonCostFen",
+                              "ticketCostFen",
+                              "baggageCostFen",
+                              "connectionCostFen",
+                              "complete"
+                            ],
+                            "properties": {
+                              "totalCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "perPersonCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "ticketCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "baggageCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "connectionCostFen": {
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "complete": {
+                                "type": "boolean"
+                              }
+                            }
+                          },
+                          "transfers": {
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                          },
+                          "segments": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "additionalProperties": false,
+                              "type": "object",
+                              "required": [
+                                "mode",
+                                "from",
+                                "to",
+                                "originId",
+                                "destinationId",
+                                "departure",
+                                "arrival",
+                                "costFen",
+                                "source"
+                              ],
+                              "properties": {
+                                "mode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "bus"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "rail"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "flight"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "taxi"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "metro"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "walk"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "from": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "to": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "originId": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "destinationId": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                },
+                                "departure": {
+                                  "format": "date-time",
+                                  "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                                  "type": "string"
+                                },
+                                "arrival": {
+                                  "format": "date-time",
+                                  "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+                                  "type": "string"
+                                },
+                                "costFen": {
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991,
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "pattern": "\\S",
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "warnings": {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "type": "object",
+                                  "required": [
+                                    "type",
+                                    "marginMin",
+                                    "message"
+                                  ],
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "tight_transfer"
+                                      ]
+                                    },
+                                    "marginMin": {
+                                      "minimum": 0,
+                                      "maximum": 9007199254740991,
+                                      "type": "integer"
+                                    },
+                                    "message": {
+                                      "pattern": "\\S",
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                {
+                                  "additionalProperties": false,
+                                  "type": "object",
+                                  "required": [
+                                    "type",
+                                    "message"
+                                  ],
+                                  "properties": {
+                                    "type": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "last_service"
+                                          ]
+                                        },
+                                        {
+                                          "type": "string",
+                                          "enum": [
+                                            "taxi_availability"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    "message": {
+                                      "pattern": "\\S",
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "reason": {
+                      "pattern": "\\S",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
