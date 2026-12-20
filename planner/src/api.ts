@@ -3,20 +3,26 @@ import swagger from '@fastify/swagger';
 import { isDeepStrictEqual } from 'node:util';
 import {
   exampleQuery, exampleResponse, parsePlanRequest, parsePlanResponse,
-  PlanRequestSchema, PlanResponseSchema, type PlanRequest, type PlanResponse,
+  PlanRequestSchema, PlanResponseSchema, type PlanRequest,
   type TransportProvider
 } from '@trip/contracts';
+import type { PlanHandler } from './plan.js';
 
-export type PlanHandler = (query: PlanRequest) => Promise<PlanResponse>;
+export { createPlanner, type PlanHandler, type PlannerOptions } from './plan.js';
+export { createRulePlanner, type RulePlannerOptions } from './rule-plan.js';
+export type { PlannerSnapshot } from './services.js';
+export type { ReadOutgoing } from './discovery.js';
+export type { QuoteLookup } from './quotes.js';
 
 export async function buildPlanner(plan: PlanHandler) {
   const api = Fastify({ ajv: { customOptions: { removeAdditional: false, coerceTypes: false } } });
   await api.register(swagger, { openapi: { info: { title: '跨城路线推荐', version: '1.0.0' } } });
   api.setErrorHandler((error, _request, reply) => {
-    if (error instanceof Error && 'statusCode' in error && error.statusCode === 400) {
-      return reply.code(400).send({ status: 'invalid_input', routes: [] });
+    if (error instanceof Error && 'code' in error && typeof error.code === 'string'
+      && (error.code === 'FST_ERR_VALIDATION' || error.code.startsWith('FST_ERR_CTP_'))) {
+      return reply.code(400).send({ status: 'invalid_input', routes: [], reason: '请检查请求格式和查询字段' });
     }
-    return reply.code(503).send({ status: 'unavailable', routes: [] });
+    return reply.code(503).send({ status: 'unavailable', routes: [], reason: '路线服务暂时不可用' });
   });
   api.post('/api/v1/plans', {
     schema: {
@@ -26,7 +32,10 @@ export async function buildPlanner(plan: PlanHandler) {
   }, async (request, reply) => {
     let query: PlanRequest;
     try { query = parsePlanRequest(request.body); }
-    catch { return reply.code(400).send({ status: 'invalid_input', routes: [] }); }
+    catch (error) {
+      const reason = error instanceof TypeError ? error.message : '查询字段有误';
+      return reply.code(400).send({ status: 'invalid_input', routes: [], reason });
+    }
     const result = parsePlanResponse(await plan(query));
     if (result.status === 'unavailable') reply.code(503);
     if (result.status === 'invalid_input') reply.code(400);
