@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>途优 · 深圳大学至郑州大学</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#143633;font:15px/1.62 system-ui,"Microsoft Yahei",sans-serif}main{width:min(1120px,92%);margin:0 auto;padding:32px 0 64px}
+header,form,.line{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:2px solid;padding-bottom:16px}header b{font-size:21px;letter-spacing:.12em}small,footer,label{font-size:13px;color:#536864}h1{font-size:clamp(25px,4.2vw,46px);margin:30px 0 6px;letter-spacing:-.04em}h1 span{color:#b44a24}p{margin:6px 0 14px}form{margin:20px 0 26px;align-items:end}
+label{display:grid;gap:5px}input,select,button{font:inherit;color:inherit;background:#fffef9;border:1px solid #b2bfb6;padding:9px 12px;border-radius:5px;min-height:44px}input{width:135px}button{cursor:pointer;background:#13544d;color:white;padding:8px 22px;border:0}button:disabled{opacity:.6}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}article{background:#fffefa;border-top:5px solid #146458;padding:18px 20px 22px;box-shadow:0 2px 6px #1334290c}article:nth-child(2){border-color:#c15a31}article:nth-child(3){border-color:#376599}
+h2{font-size:19px;margin:0 0 16px}strong{font-size:27px;font-variant-numeric:tabular-nums;line-height:1.3}article .line{justify-content:space-between;gap:4px}time{font:600 14px ui-monospace,monospace}ol{list-style:none;padding:15px 0 0;border-top:1px dashed #bfcac2;margin-bottom:0}li{position:relative;border-left:2px solid #d0dbd2;padding:0 0 21px 14px;margin-left:4px}li:before{position:absolute;top:5px;left:-6px;background:#146458;border-radius:50%;width:10px;height:10px;content:''}li:last-child{border-color:transparent;padding-bottom:0}li b,li small{display:block;margin-top:4px;overflow-wrap:anywhere}.note{color:#9a4118;font-size:13px;margin:9px 0}footer{margin-top:22px;border-top:1px solid #bfcbc5;padding-top:16px}a{color:#175b51}#status{font-size:14px} @media(max-width:880px){section{grid-template-columns:1fr}main{max-width:620px}form{gap:10px}input{width:120px}header{gap:4px}}
+</style>
+</head>
+<body><main>
+<header><b>途优</b><small>深圳 → 郑州　/　飞常准 × 高德　/　实查快照</small></header>
+<h1>深圳大学 <span>→</span> 郑州大学</h1>
+<p>粤海校区出发，抵达郑州大学主校区。2026 年 12 月 31 日，全部时间为北京时间。</p>
+<form id="search">
+<label>最早出发<input id="earliest" type="time" value="06:00" required></label>
+<label>同行人数<input id="people" type="number" min="1" max="9" value="1" required></label>
+<label>全员预算（元）<input id="budget" type="number" min="0" max="999999" step=".01" placeholder="不限"></label>
+<label>出行方式<select id="scope"><option value="all">全部路线</option><option value="rail">只看铁路</option><option value="direct">深圳直飞</option><option value="via">经广州转机</option></select></label>
+<button type="submit">重新计算</button>
+</form>
+<p id="status" role="status">正在计算全程方案…</p>
+<p id="compare"></p><section id="results"></section>
+<footer><div id="sources"></div><br>仅比较有明确票价和足够余量的已采集班次。铁路余量 99 含义待核，暂不计入。航班已含机建和燃油，不含额外托运。高德公交接驳为估算，请另核首末班及校门。<br>铁路进出站分别预留 25、15 分钟，航空出发前预留 120 分钟、落地后 30 分钟。分开购票无联程保障。综合权重为费用 45%、耗时 45%、换乘 10%。<br><a href="https://www.12306.cn/">12306 核票</a></footer>
+</main><script type="module" src="/src/campus.ts"></script></body></html>

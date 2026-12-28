@@ -77,6 +77,9 @@ importers:
 
   transport:
     dependencies:
+      '@sinclair/typebox':
+        specifier: ^0.34.52
+        version: 0.34.52
       '@trip/contracts':
         specifier: workspace:*
         version: link:../contracts

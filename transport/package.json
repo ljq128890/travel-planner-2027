@@ -4,10 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx src/dev.ts"
+    "dev": "tsx src/dev.ts",
+    "run-source": "tsx src/run.ts",
+    "test": "tsx --test test/*.test.ts"
   },
   "exports": "./src/provider.ts",
   "dependencies": {
+    "@sinclair/typebox": "^0.34.52",
     "@trip/contracts": "workspace:*"
   }
 }
