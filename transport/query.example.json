@@ -1,0 +1,21 @@
+{
+  "travelers": 3,
+  "catalog": {
+    "stations": [
+      { "placeId": "sz", "name": "深圳北" },
+      { "placeId": "gz", "name": "广州南" },
+      { "placeId": "szx", "name": "深圳宝安机场" },
+      { "placeId": "pvg", "name": "上海浦东机场" }
+    ],
+    "airports": ["szx", "pvg"],
+    "nearby": { "sz": ["sz", "szx"], "gz": ["gz"], "pvg": ["pvg"] }
+  },
+  "requests": [
+    { "mode": "rail", "from": "深圳", "to": "广州", "date": "2027-05-01",
+      "ids": { "深圳北": "sz", "广州南": "gz" }, "cutoffSec": 300, "entrySec": 600, "exitSec": 600 },
+    { "mode": "flight", "from": "SZX", "to": "SHA", "date": "2027-05-01",
+      "ids": { "SZX": "szx", "PVG": "pvg" }, "cutoffSec": 1200, "entrySec": 2400, "exitSec": 1800 },
+    { "mode": "transit", "originId": "sz", "destinationId": "szx", "city": "0755",
+      "origin": "114.029,22.610", "destination": "113.81,22.64", "departure": "2027-05-01T07:00:00+08:00" }
+  ]
+}

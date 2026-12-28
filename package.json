@@ -4,6 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "dev:live": "tsx integration/live-main.ts --collect",
+    "replay:live": "tsx integration/live-main.ts",
+    "verify:live": "tsx integration/live-verify.ts",
+    "dev:campus": "tsx integration/campus-main.ts",
+    "check:campus": "tsx --test integration/campus.test.ts",
+    "verify:campus": "tsx integration/campus-verify.ts",
     "dev:client": "pnpm --filter @trip/client dev",
     "dev:planner": "pnpm --filter @trip/planner dev",
     "dev:transport": "pnpm --filter @trip/transport dev",
