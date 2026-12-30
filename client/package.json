@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
-    "build": "vite build"
+    "build": "vite build",
+    "export:preview": "vite build && node scripts/export-preview.mjs",
+    "test": "tsx --test test/*.test.ts",
+    "preview:team": "node --import tsx scripts/start-preview.mjs",
+    "dev:states": "tsx test/preview-server.ts"
   },
   "dependencies": {
     "@trip/contracts": "workspace:*",
